@@ -11,3 +11,19 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:15px;padding-top:75px}.hero-art{height:360px}.skill-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.contact-box{align-items:flex-start;flex-direction:column}.contact-actions{display:flex;flex-wrap:wrap}.education-grid{gap:35px}}
 @media(max-width:600px){.container{width:min(100% - 34px,1160px)}.nav{height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#0d1527;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.hero{padding-top:65px;padding-bottom:55px;min-height:auto}.hero h1{font-size:68px;letter-spacing:-4px}.hero h2{font-size:15px;line-height:1.6}.hero-text{font-size:13px}.hero-meta{flex-direction:column;gap:10px}.hero-art{height:300px}.core-card{padding:17px;max-width:340px}.code-line{font-size:10px}.orbit-a{width:300px;height:220px}.orbit-b{width:250px;height:310px}.chip-ai{right:-4px;top:12px}.chip-code{left:-5px;bottom:15px}.section{padding-top:78px;padding-bottom:75px}.section-heading h2,.education-grid h2{font-size:42px}.about-grid,.education-grid{grid-template-columns:1fr}.large-copy{font-size:19px}.skill-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-card{padding:17px;min-height:190px}.project-heading{display:block}.desktop-link{margin-top:20px}.filter-row{overflow:auto;padding-bottom:6px}.filter{white-space:nowrap}.project-grid{grid-template-columns:1fr}.project-visual{height:200px}.contact-box{padding:30px 23px}.contact-box h2{font-size:42px}.contact-actions{display:grid;width:100%}.footer{flex-wrap:wrap;gap:16px}.footer .brand{width:100%}.copyright{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Keep keyboard focus visible without changing pointer interactions. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Provide a clear focus treatment for controls on the dark portfolio theme. */
+.filter:focus-visible,
+.menu-toggle:focus-visible,
+.button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(110, 231, 249, 0.22);
+}
