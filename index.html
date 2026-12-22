@@ -16,8 +16,8 @@
   <header class="nav-wrap">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="brand-mark">N</span><span>NAVEEN<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <div class="nav-links">
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="primary-navigation">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
         <a class="nav-cta" href="https://github.com/Naveen022004" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
@@ -81,7 +81,7 @@
 
     <section class="section container" id="projects">
       <div class="section-heading project-heading"><div><p class="section-label">03 / SELECTED WORK</p><h2>Projects with<br><span class="gradient-text">a purpose.</span></h2></div><a class="text-link desktop-link" href="https://github.com/Naveen022004?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
-      <div class="filter-row" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="ai">AI / ML</button><button class="filter" data-filter="android">Android</button><button class="filter" data-filter="web">Web / CV</button></div>
+      <div class="filter-row" role="group" aria-label="Filter projects"><button class="filter active" type="button" data-filter="all" aria-pressed="true">All work</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" type="button" data-filter="android" aria-pressed="false">Android</button><button class="filter" type="button" data-filter="web" aria-pressed="false">Web / CV</button></div>
       <div class="project-grid">
         <article class="project-card featured" data-category="ai"><div class="project-visual visual-weather"><div class="visual-label">01 — AI / ML</div><div class="weather-widget"><span>STATION / AWS-01</span><strong>Sensor<br>Intelligence</strong><div class="wave"></div><small>ANOMALY MONITORING · PROTOTYPE</small></div></div><div class="project-info"><div class="project-type">SMART INDIA HACKATHON · SIH26073</div><h3>Intelligent AWS Anomaly Detection</h3><p>A Streamlit prototype combining rule-based validation and Isolation Forest to explore unusual Automatic Weather Station readings.</p><div class="tags"><span>Python</span><span>Scikit-learn</span><span>Streamlit</span></div><a class="project-link" href="https://github.com/Naveen022004/sih26073-aws-monitor" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
         <article class="project-card" data-category="ai"><div class="project-visual visual-crop"><div class="visual-label">02 — DEEP LEARNING</div><div class="crop-graphic"><div class="sun"></div><div class="field f1"></div><div class="field f2"></div><div class="field f3"></div><span>SEQUENCE → PREDICTION</span></div></div><div class="project-info"><div class="project-type">TIME-SERIES · RESEARCH PROJECT</div><h3>Temporal Crop Yield Prediction</h3><p>Explores LSTM-based yield prediction using historical agricultural statistics and environmental data from NASA POWER.</p><div class="tags"><span>Python</span><span>LSTM</span><span>NASA POWER</span></div><a class="project-link" href="https://github.com/Naveen022004/Temporal-Deep-Learning-Crop-Yield-Prediction" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
