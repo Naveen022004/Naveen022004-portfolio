@@ -1,18 +1,30 @@
-name: Portfolio JavaScript validation
+name: Portfolio validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ui/**"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check JavaScript syntax
         run: node --check script.js
+      - name: Validate HTML structure and local links
+        run: python tests/validate_portfolio.py
