@@ -93,3 +93,15 @@ body { isolation: isolate; }
   .reveal-ready .reveal { opacity:1; transform:none; transition:none; }
   .project-card,.skill-card,.button,.filter { transition:none !important; }
 }
+
+
+/* Project filtering and section navigation transitions. */
+.project-card.filter-out { opacity:0; transform:translateY(12px) scale(.985); pointer-events:none; }
+.project-card.filter-in { opacity:0; transform:translateY(10px) scale(.99); }
+.project-card { transition:opacity .22s ease,transform .28s var(--ease-out),border-color .35s ease,box-shadow .35s ease; }
+.project-separator { color:#64738f; font:10px var(--mono); }
+.nav-links a[aria-current="location"] { color:var(--cyan); }
+section[id] { scroll-margin-top:92px; }
+@media(prefers-reduced-motion:reduce) {
+  .project-card.filter-out,.project-card.filter-in { opacity:1; transform:none; }
+}

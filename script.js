@@ -123,9 +123,11 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  // Project filters keep their selected state and hide non-matching cards.
+  // Project filters animate cards out/in without leaving stale timers on rapid clicks.
   const filters = document.querySelectorAll(".filter");
   const cards = document.querySelectorAll(".project-card");
+  const filterTimers = new WeakMap();
+  const filterDuration = prefersReducedMotion ? 0 : 220;
   filters.forEach((button) => {
     button.addEventListener("click", () => {
       const category = button.dataset.filter || "all";
@@ -135,7 +137,24 @@
         filter.setAttribute("aria-pressed", String(selected));
       });
       cards.forEach((card) => {
-        card.hidden = category !== "all" && card.dataset.category !== category;
+        const shouldShow = category === "all" || card.dataset.category === category;
+        const pending = filterTimers.get(card);
+        if (pending) window.clearTimeout(pending);
+        if (shouldShow) {
+          card.hidden = false;
+          card.classList.remove("filter-out");
+          card.classList.add("filter-in");
+          window.requestAnimationFrame(() => card.classList.remove("filter-in"));
+        } else if (!card.hidden) {
+          card.classList.remove("filter-in");
+          card.classList.add("filter-out");
+          const timer = window.setTimeout(() => {
+            card.hidden = true;
+            card.classList.remove("filter-out");
+            filterTimers.delete(card);
+          }, filterDuration);
+          filterTimers.set(card, timer);
+        }
       });
     });
   });
