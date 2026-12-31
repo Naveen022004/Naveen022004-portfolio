@@ -80,7 +80,7 @@
 
   // Reveal content as it enters the viewport; leave it visible if unsupported.
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .about-main, .about-note, .skill-card, .project-card, .education-card, .contact-box"
+    ".section-heading, .about-main, .about-note, .skill-card, .project-card, .education-card, .experience-card, .credential-card, .contact-box"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("reveal-ready");
